@@ -37,7 +37,7 @@
 <!-- ============ FONTS ============ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Silkscreen&display=swap" rel="stylesheet">
 
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
 <script type="application/ld+json">
@@ -124,125 +124,7 @@
 }
 </script>
 
-<style>
-  :root{
-    --ink:#000;
-    --purple:#4D21A8;
-    --lime:#C1FF72;
-    --paper:#f0f0ee;
-    --lavender:rgba(240,240,238,.62);
-    --line:rgba(255,255,255,.07);
-    --card:rgba(255,255,255,.06);
-    --glass-border:rgba(255,255,255,.16);
-    --glass-blur:blur(20px) saturate(160%);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:radial-gradient(ellipse 120% 80% at 50% -10%,#0f0a1a 0%,#000 55%),var(--ink);
-    color:var(--paper);
-    font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    font-size:18px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  .founder,.info{
-    background:var(--card);
-    border:1px solid var(--glass-border);
-    -webkit-backdrop-filter:var(--glass-blur);
-    backdrop-filter:var(--glass-blur);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 32px rgba(0,0,0,.28);
-  }
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.5px;text-transform:uppercase}
-  a{color:inherit}
-
-  /* ---- header (matches homepage nav) ---- */
-  header.site{position:fixed;top:0;left:0;right:0;z-index:800}
-  header.site::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 100%);transition:opacity .3s;pointer-events:none}
-  header.site.scrolled::before{opacity:0}
-  header.site.scrolled{background:rgba(10,10,10,.55);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--glass-border)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 56px}
-  .nav-logo{height:44px;display:block}
-  .nav-links{display:flex;gap:32px;list-style:none}
-  .nav-links a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,240,238,.82);text-decoration:none;transition:color .2s}
-  .nav-links a:hover,.nav-links a[aria-current]{color:var(--lime)}
-  .nav a.cta-sm{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--lime);color:#000;padding:10px 22px;border-radius:100px;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s}
-  .nav a.cta-sm:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(193,255,114,.4)}
-  @media (max-width:860px){
-    .nav{padding:18px 24px}
-    .nav-links{display:none}
-  }
-
-  /* ---- hero ---- */
-  .hero{padding:150px 0 64px;background:radial-gradient(120% 90% at 80% -10%,rgba(77,33,168,.45),transparent 60%)}
-  .eyebrow{font-size:14px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:20px}
-  .hero h1{font-size:clamp(48px,8.5vw,92px);max-width:14ch}
-  .hero p.sub{font-size:clamp(18px,2.4vw,22px);color:var(--lavender);max-width:58ch;margin:22px 0 0}
-
-  section.block{padding:72px 0}
-  .kicker{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:16px}
-  h2.title{font-size:clamp(34px,5vw,56px);max-width:18ch;margin-bottom:16px}
-  .lead{color:var(--lavender);max-width:62ch;font-size:19px}
-  .lead + .lead{margin-top:16px}
-
-  /* ---- founders ---- */
-  .founders{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:42px}
-  .founder{border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;gap:18px}
-  .founder img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:2px solid var(--lime)}
-  .founder h3{font-size:36px;color:var(--paper)}
-  .founder .role{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-top:6px}
-  .founder p{font-size:16px;color:var(--lavender)}
-  .founder ul{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--paper)}
-  .founder li::before{content:"→ ";color:var(--lime)}
-  .founder .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto}
-  .founder .links a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);text-decoration:none}
-  .founder .links a:hover{text-decoration:underline}
-
-  /* ---- recognition ---- */
-  .why{background:var(--purple)}
-  .why .lead{color:#e9e3ff}
-  .press{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:10px}
-  .press img{width:100%;height:auto;border-radius:16px;display:block}
-  .press figcaption{font-size:14px;color:#e9e3ff;opacity:.8;margin-top:10px}
-  @media (max-width:800px){.press{grid-template-columns:1fr}}
-
-  /* ---- visit us ---- */
-  .infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
-  .info{border-radius:16px;padding:26px}
-  .info h3{font-size:24px;color:var(--lime);margin-bottom:10px}
-  .info p,.info td{font-size:16px;color:var(--lavender)}
-  .info table{border-collapse:collapse;width:100%}
-  .info td{padding:3px 0}
-  .info td:last-child{text-align:right;color:var(--paper)}
-  .info a{color:var(--paper)}
-
-  /* ---- final CTA ---- */
-  .final{background:linear-gradient(120% 120% at 50% 0%,var(--purple),var(--ink));text-align:center}
-  .final h2{font-size:clamp(38px,6vw,68px);max-width:16ch;margin:0 auto 18px}
-  .final p{color:var(--lavender);max-width:48ch;margin:0 auto 30px;font-size:19px}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
-  .btn{display:inline-block;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:100px;font-size:16px;transition:transform .15s ease}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--lime);color:var(--ink)}
-  .btn-ghost{border:1px solid var(--lavender);color:var(--paper)}
-
-  /* ---- footer (matches subpage footer) ---- */
-  footer.site{padding:44px 0;background:#0a0a0a;border-top:1px solid var(--line)}
-  .f-inner{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
-  .f-logo{display:block;height:48px;width:auto}
-  .f-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 56px}.f-col{display:flex;flex-direction:column;align-items:flex-start}.f-head{margin-bottom:8px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime)}.f-links a.f-mail{font-size:12px;letter-spacing:.3px;text-transform:none}@media (max-width:860px){.f-links{width:100%}}@media (max-width:600px){.f-links{grid-template-columns:1fr 1fr;gap:28px 20px}.f-connect{grid-column:1/-1}}
-  .f-links a{padding:7px 0;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#8a8a8a;text-decoration:none;transition:color .2s}
-  .f-links a:hover{color:var(--lime)}
-  .f-copy{font-size:10px;color:#7a7a7a}
-  .f-nap{font-size:13px;color:var(--lavender);margin-top:14px;max-width:44ch}
-  .f-nap a{color:var(--lavender);text-decoration:underline}
-
-  @media (max-width:600px){
-    body{font-size:17px}
-    section.block{padding:56px 0}
-  }
-</style>
+<link rel="stylesheet" href="/css/inner.css">
 </head>
 
 <body>
@@ -263,63 +145,58 @@
 
 <main>
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO: where we have shot ============ -->
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">About Social Smiths · Mumbai</p>
-      <h1>Built by creators, driven by results</h1>
-      <p class="sub">Social Smiths is a full-service creative marketing agency built exclusively for real estate. From strategy to cinematic production to influencer distribution — we handle everything so your brand becomes the benchmark.</p>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="coord">19.0922&deg; N, 72.9108&deg; E</span>
+        <h1>Built by creators, driven by results</h1>
+        <p class="sub">Social Smiths is a full-service creative marketing agency built exclusively for real estate. From strategy to cinematic production to influencer distribution — we handle everything so your brand becomes the benchmark.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-primary">Get my free project plan</a>
+          <a href="https://wa.me/919005631414" class="btn btn-ghost">Talk on WhatsApp</a>
+        </div>
+        <p class="where">Our studio is in Ghatkopar West, Mumbai. The map shows the cities we&#8217;ve shot in.</p>
+      </div>
+      <figure class="map" style="--map-w:640px">
+          <img src="/Pics/maps/india.png" width="672" height="510" alt="Map of India and the UAE marking the cities Social Smiths has shot in: Mumbai (studio), Pune and Lonavala, Goa, Indore, Ahmedabad, Delhi NCR, Lucknow, Raipur, Hyderabad, Coimbatore and Dubai" decoding="async" fetchpriority="high">
+          <div class="pin studio flip" style="left:60.86%;top:50.92%"><i></i><span>Mumbai: our studio</span></div><div class="pin" style="left:63.38%;top:53.1%"><i></i><span>Pune &amp; Lonavala</span></div><div class="pin" style="left:63.79%;top:66.86%"><i></i><span>Goa</span></div><div class="pin" style="left:70.25%;top:34.87%"><i></i><span>Indore</span></div><div class="pin flip" style="left:59.78%;top:33.54%"><i></i><span>Ahmedabad</span></div><div class="pin flip" style="left:74.36%;top:9.07%"><i></i><span>Delhi NCR</span></div><div class="pin flip" style="left:86.46%;top:16.59%"><i></i><span>Lucknow</span></div><div class="pin flip" style="left:88.63%;top:41.37%"><i></i><span>Raipur</span></div><div class="pin" style="left:78.63%;top:58.45%"><i></i><span>Hyderabad</span></div><div class="pin" style="left:73.76%;top:86.64%"><i></i><span>Coimbatore</span></div><div class="pin" style="left:4.68%;top:23.89%"><i></i><span>Dubai</span></div>
+          <figcaption>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</figcaption>
+        </figure>
     </div>
   </section>
 
   <!-- ============ STORY ============ -->
-  <section class="block" style="padding-top:24px">
-    <div class="wrap">
-      <p class="kicker">Our story</p>
-      <h2 class="title">A cinematographer and a strategist, on one team</h2>
-      <p class="lead">Operating from Ghatkopar West, Mumbai, and shooting across India and Dubai, we bring global sensibility to India's most ambitious developments. We don't just make content — we build brands that move property.</p>
-      <p class="lead">Social Smiths was founded by Brendan Dsouza, a Mumbai real estate cinematographer, alongside Prarit Singh, a brand and digital strategist. That's the difference: your content is made by people who spend their week on site at real projects, not a generalist team learning real estate on your budget.</p>
-      <p class="lead">Brendan and Prarit have been making real estate content since 2020, first as freelancers for developers and brokers, and set up Social Smiths as an LLP in 2026.</p>
+  <section class="market">
+    <div class="wrap market-grid">
+      <h2>A cinematographer and a strategist, on one team</h2>
+      <div class="prose"><p>Operating from Ghatkopar West, Mumbai, and shooting across India and Dubai, we bring global sensibility to India's most ambitious developments. We don't just make content — we build brands that move property.</p><p>Social Smiths was founded by Brendan Dsouza, a Mumbai real estate cinematographer, alongside Prarit Singh, a brand and digital strategist. That's the difference: your content is made by people who spend their week on site at real projects, not a generalist team learning real estate on your budget.</p><p>Brendan and Prarit have been making real estate content since 2020, first as freelancers for developers and brokers, and set up Social Smiths as an LLP in 2026.</p></div>
     </div>
   </section>
 
   <!-- ============ FOUNDERS ============ -->
-  <section class="block" style="padding-top:0" aria-labelledby="founders-h">
+  <section class="founders-sec" aria-labelledby="founders-h">
     <div class="wrap">
-      <p class="kicker">The founders</p>
-      <h2 class="title" id="founders-h">Meet the people behind the work</h2>
-      <div class="founders">
+      <h2 id="founders-h">Meet the people behind the work</h2>
+      <div class="founders-grid">
         <article class="founder" id="brendan-dsouza">
-          <img src="../Pics/brendan.jpg" width="400" height="400" decoding="async" alt="Brendan Dsouza, co-founder of Social Smiths">
+          <img src="/Pics/brendan.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Brendan Dsouza, co-founder of Social Smiths">
           <div>
             <h3>Brendan Dsouza</h3>
-            <div class="role">Co-Founder · Creative Director &amp; Cinematographer</div>
-          </div>
-          <p>A real estate cinematographer who understands space, light, and buyer psychology. Filming real estate across India and Dubai since 2020, Brendan brings cinematic storytelling to every frame. This isn't a side hustle — it's a craft.</p>
-          <ul>
-            <li>Named Mid-Day's Emerging Real Estate Influencer 2026</li>
-            <li>Creator behind @shotbybrendan_ — 145K+ followers</li>
-            <li>1000+ properties filmed across India and Dubai</li>
-          </ul>
-          <div class="links">
-            <a href="https://www.instagram.com/shotbybrendan_/" target="_blank" rel="noopener">Instagram &#8599;</a>
-            <a href="../how-to-choose-a-real-estate-marketing-agency-mumbai/">Read his agency guide &#8599;</a>
+            <div class="role">Co-Founder, Creative Director & Cinematographer</div>
+            <p>A real estate cinematographer who understands space, light, and buyer psychology. Filming real estate across India and Dubai since 2020, Brendan brings cinematic storytelling to every frame. This isn't a side hustle — it's a craft.</p>
+            <ul><li>Named Mid-Day's Emerging Real Estate Influencer 2026</li><li>Creator behind @shotbybrendan_ — 145K+ followers</li><li>1000+ properties filmed across India and Dubai</li></ul>
+            <div class="links"><a href="https://www.instagram.com/shotbybrendan_/" rel="noopener" target="_blank">Instagram ↗</a><a href="../how-to-choose-a-real-estate-marketing-agency-mumbai/">Read his agency guide ↗</a></div>
           </div>
         </article>
         <article class="founder" id="prarit-singh">
-          <img src="../Pics/prarit.jpg" width="400" height="400" decoding="async" alt="Prarit Singh, co-founder of Social Smiths">
+          <img src="/Pics/prarit.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Prarit Singh, co-founder of Social Smiths">
           <div>
             <h3>Prarit Singh</h3>
-            <div class="role">Co-Founder · Strategy &amp; Business Development</div>
-          </div>
-          <p>With over 8 years in marketing, brand management, and digital strategy, Prarit specialises in content marketing, creator partnerships, and building standout Creative IPs.</p>
-          <ul>
-            <li>8+ years in marketing and brand management</li>
-            <li>In real estate since 2020</li>
-            <li>Leads strategy, creator partnerships and client growth</li>
-          </ul>
-          <div class="links">
-            <a href="#contact">Work with us &#8599;</a>
+            <div class="role">Co-Founder, Strategy & Business Development</div>
+            <p>With over 8 years in marketing, brand management, and digital strategy, Prarit specialises in content marketing, creator partnerships, and building standout Creative IPs.</p>
+            <ul><li>8+ years in marketing and brand management</li><li>In real estate since 2020</li><li>Leads strategy, creator partnerships and client growth</li></ul>
+            <div class="links"><a href="#contact">Work with us ↗</a></div>
           </div>
         </article>
       </div>
@@ -327,59 +204,57 @@
   </section>
 
   <!-- ============ RECOGNITION ============ -->
-  <section class="block why">
-    <div class="wrap press">
+  <section class="press-sec">
+    <div class="wrap press-grid">
       <figure>
-        <img src="../Pics/press-team.webp" width="1500" height="759" loading="lazy" decoding="async"
-          alt="The Social Smiths team being felicitated on stage by the Mayor of Navi Mumbai, Sujata Patil, at the Mid-Day Hot Property Exhibition">
+        <img src="/Pics/press-team.webp" width="1500" height="759" loading="lazy" decoding="async" alt="The Social Smiths team being felicitated on stage by the Mayor of Navi Mumbai, Sujata Patil, at the Mid-Day Hot Property Exhibition">
         <figcaption>Team Social Smiths felicitated on stage — Navi Mumbai Mid-Day Hot Property Exhibition, August 2026</figcaption>
       </figure>
       <div>
-        <p class="kicker">Recognition</p>
-        <h2 class="title">As featured in Mid-Day</h2>
+        <h2>As featured in Mid-Day</h2>
         <p class="lead">Social Smiths was the Official Influencer Marketing Partner for the Navi Mumbai Mid-Day Hot Property Exhibition, and the team was felicitated on stage by the Hon. Mayor of Navi Mumbai, Sujata Patil — covered in Mid-Day's special real estate marketing feature. At the same event, Brendan Dsouza was named Mid-Day's Emerging Real Estate Influencer 2026.</p>
       </div>
     </div>
   </section>
 
   <!-- ============ VISIT US ============ -->
-  <section class="block">
-    <div class="wrap">
-      <p class="kicker">Visit us</p>
-      <h2 class="title">Our Mumbai studio</h2>
-      <div class="infos">
-        <div class="info">
-          <h3>Address</h3>
-          <p>712, 86 Central A, Andheri Ghatkopar Link Road, Near Shreyas Signal, Ghatkopar West, Mumbai, Maharashtra 400086</p>
-          <p style="margin-top:12px"><a href="https://www.google.com/maps?cid=8310813553145761995" target="_blank" rel="noopener">Open in Google Maps &#8599;</a></p>
-        </div>
-        <div class="info">
-          <h3>Hours</h3>
-          <table>
-            <tr><td>Monday – Friday</td><td>9 am – 6 pm</td></tr>
-            <tr><td>Saturday</td><td>9 am – 5 pm</td></tr>
-            <tr><td>Sunday</td><td>Closed</td></tr>
-          </table>
-        </div>
-        <div class="info">
-          <h3>Contact</h3>
-          <p><a href="tel:+919005631414">+91 90056 31414</a></p>
-          <p><a href="mailto:info@socialsmiths.in">info@socialsmiths.in</a></p>
-          <p style="margin-top:12px">Rated 5.0 on Google by our clients.</p>
-        </div>
+  <section class="paper visit-sec">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Our Mumbai studio</h2>
+        <p class="lede">712, 86 Central A, Andheri Ghatkopar Link Road, Near Shreyas Signal, Ghatkopar West, Mumbai, Maharashtra 400086</p>
+        <p class="lede"><a href="https://www.google.com/maps?cid=8310813553145761995" target="_blank" rel="noopener">Open in Google Maps &#8599;</a></p>
       </div>
+      <dl class="sheet" aria-label="Studio details">
+        <div><dt>Address</dt><dd>712, 86 Central A, Ghatkopar West, Mumbai 400086</dd></div>
+        <div><dt>Mon&#8211;Fri</dt><dd>9 am &#8211; 6 pm</dd></div>
+        <div><dt>Saturday</dt><dd>9 am &#8211; 5 pm</dd></div>
+        <div><dt>Sunday</dt><dd>Closed</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+919005631414">+91 90056 31414</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@socialsmiths.in">info@socialsmiths.in</a></dd></div>
+        <div><dt>Reviews</dt><dd>Rated 5.0 on Google by our clients</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="block final" id="contact">
-    <div class="wrap">
-      <h2>Let's make your next launch impossible to ignore</h2>
-      <p>Tell us about your project and we'll send back a free, no-obligation marketing plan built for it.</p>
-      <div class="cta-row">
-        <a href="mailto:info@socialsmiths.in?subject=Real%20estate%20marketing%20enquiry" class="btn btn-primary">Get my free project plan</a>
-        <a href="https://wa.me/919005631414" class="btn btn-ghost">Talk on WhatsApp</a>
+  <!-- ============ CALL SHEET ============ -->
+  <section class="callsheet" id="contact">
+    <div class="wrap callsheet-grid">
+      <div>
+        <h2>Let's make your next launch impossible to ignore</h2>
+        <p class="lede">Tell us about your project and we'll send back a free, no-obligation marketing plan built for it.</p>
+        <div class="cta-row">
+          <a href="mailto:info@socialsmiths.in?subject=Real%20estate%20marketing%20enquiry" class="btn btn-ink">Get my free project plan</a>
+          <a href="https://wa.me/919005631414" class="btn btn-ink-ghost">Talk on WhatsApp</a>
+        </div>
       </div>
+      <dl class="sheet" aria-label="Call sheet">
+        <div><dt>Location</dt><dd>India and Dubai</dd></div>
+        <div><dt>Base</dt><dd>Ghatkopar West, Mumbai</dd></div>
+        <div><dt>Hours</dt><dd>Mon&#8211;Fri 9&#8211;6, Sat 9&#8211;5 IST</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+919005631414">+91 90056 31414</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@socialsmiths.in">info@socialsmiths.in</a></dd></div>
+      </dl>
     </div>
   </section>
 

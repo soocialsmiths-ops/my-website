@@ -37,7 +37,7 @@
 <!-- ============ FONTS ============ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Silkscreen&display=swap" rel="stylesheet">
 
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
 <script type="application/ld+json">
@@ -156,166 +156,7 @@
 }
 </script>
 
-<style>
-  :root{
-    --ink:#000;             /* matches homepage --black */
-    --purple:#4D21A8;       /* exact homepage brand purple (was a muted #3b1e76) */
-    --purple-soft:#5e2fc9;
-    --lime:#C1FF72;         /* exact homepage accent (case-aligned) */
-    --paper:#f0f0ee;        /* matches homepage --text */
-    --lavender:rgba(240,240,238,.62);
-    --line:rgba(255,255,255,.07);  /* matches homepage --border */
-    --card:rgba(255,255,255,.06);  /* glass fill, paired with backdrop-filter below */
-    --glass-border:rgba(255,255,255,.16);
-    --glass-blur:blur(20px) saturate(160%);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:radial-gradient(ellipse 120% 80% at 50% -10%,#0f0a1a 0%,#000 55%),var(--ink);
-    color:var(--paper);
-    font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    font-size:18px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  /* ---- glass card treatment (matches homepage .glass) ---- */
-  .svc,.case,.t-card,.qa{
-    background:var(--card);
-    border:1px solid var(--glass-border);
-    -webkit-backdrop-filter:var(--glass-blur);
-    backdrop-filter:var(--glass-blur);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 32px rgba(0,0,0,.28);
-  }
-  .step{
-    background:var(--card);
-    -webkit-backdrop-filter:var(--glass-blur);
-    backdrop-filter:var(--glass-blur);
-  }
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.5px;text-transform:uppercase}
-  a{color:inherit}
-  .lime{color:var(--lime)}
-
-  /* ---- header (matches homepage nav exactly) ---- */
-  header.site{position:fixed;top:0;left:0;right:0;z-index:800;padding:0;background:none;border-bottom:none}
-  header.site::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 100%);opacity:1;transition:opacity .3s;pointer-events:none}
-  header.site.scrolled::before{opacity:0}
-  header.site.scrolled{background:rgba(10,10,10,.55);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 56px;max-width:none;margin:0}
-  .nav-logo{height:44px;display:block}
-  .nav-links{display:flex;gap:32px;list-style:none}
-  .nav-links a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,240,238,.82);text-decoration:none;transition:color .2s}
-  .nav-links a:hover{color:var(--lime)}
-  .nav a.cta-sm{font-family:"DM Sans";font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--lime);color:#000;padding:10px 22px;border-radius:100px;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s}
-  .nav a.cta-sm:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(193,255,114,.4)}
-  @media (max-width:860px){
-    .nav{padding:18px 24px}
-    .nav-links{display:none}
-  }
-
-  /* ---- hero ---- */
-  .hero{padding:150px 0 72px;background:radial-gradient(120% 90% at 80% -10%,rgba(77,33,168,.45),transparent 60%)}
-  .eyebrow{font-size:14px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:20px}
-  .hero h1{font-size:clamp(48px,8.5vw,92px);max-width:14ch}
-  .hero p.sub{font-size:clamp(18px,2.4vw,22px);color:var(--lavender);max-width:54ch;margin:22px 0 32px}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .btn{display:inline-block;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:100px;font-size:16px;transition:transform .15s ease,opacity .15s ease}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--lime);color:var(--ink)}
-  .btn-ghost{border:1px solid var(--lavender);color:var(--paper)}
-
-  /* ---- trust strip (matches homepage lime numbers band) ---- */
-  .trust{background:var(--lime)}
-  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
-  .trust .item{display:flex;flex-direction:column;gap:4px;padding:40px 24px;border-right:1px solid rgba(0,0,0,.1)}
-  .trust .item:last-child{border-right:none}
-  .trust .num{font-family:"Bebas Neue",sans-serif;font-size:clamp(38px,5.5vw,58px);line-height:1;color:#000;letter-spacing:1px}
-  .trust .lbl{font-size:13px;color:rgba(0,0,0,.55);margin-top:2px;letter-spacing:.3px}
-
-  /* ---- generic section ---- */
-  section.block{padding:78px 0}
-  .kicker{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime);font-weight:700;margin-bottom:16px}
-  h2.title{font-size:clamp(34px,5vw,56px);max-width:18ch;margin-bottom:16px}
-  .lead{color:var(--lavender);max-width:60ch;font-size:19px}
-
-  /* ---- services grid ---- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:42px}
-  .svc{border-radius:16px;padding:30px 26px}
-  .svc h3{font-size:26px;color:var(--paper);margin-bottom:10px}
-  .svc p{font-size:16px;color:var(--lavender)}
-
-  /* ---- why / split ---- */
-  .why{background:var(--purple)}
-  .why .lead{color:#e9e3ff}
-  .points{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
-  .point h3{font-size:23px;color:var(--lime);margin-bottom:8px}
-  .point p{font-size:16px;color:#e9e3ff;opacity:.92}
-
-  /* ---- process ---- */
-  .steps{margin-top:42px;display:grid;gap:2px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .step{display:grid;grid-template-columns:88px 1fr;gap:20px;padding:28px 26px;align-items:start}
-  .step .n{font-family:"Bebas Neue",sans-serif;font-size:52px;color:var(--lime);line-height:.8}
-  .step h3{font-size:24px;color:var(--paper);margin-bottom:6px}
-  .step p{font-size:16px;color:var(--lavender)}
-
-  /* ---- case studies ---- */
-  .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:42px}
-  .case{border-radius:16px;padding:28px}
-  .case .tag{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);font-weight:700}
-  .case h3{font-size:24px;color:var(--paper);margin:10px 0}
-  .case p{font-size:16px;color:var(--lavender)}
-  .case .stat{font-family:"Bebas Neue",sans-serif;font-size:40px;color:var(--lime);line-height:1;margin-top:14px;display:block}
-
-  /* ---- testimonials ---- */
-  .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:42px}
-  .t-card{border-radius:16px;padding:28px}
-  .t-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-  .avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"DM Sans";font-weight:700;font-size:15px;color:var(--paper);flex-shrink:0}
-  .t-name{font-size:17px;font-weight:700;color:var(--paper)}
-  .t-role{font-size:14px;color:var(--lavender)}
-  .stars{color:var(--lime);font-size:15px;letter-spacing:2px;margin-bottom:14px}
-  .quote{font-size:16px;color:var(--lavender);font-style:italic;line-height:1.55}
-
-  /* ---- developments filmed ---- */
-  .markets{margin-top:42px;display:grid;gap:28px}
-  .market-group h3{font-family:"DM Sans";font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
-  .tag-row{display:flex;flex-wrap:wrap;gap:10px}
-  .dev-tag{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:9px 18px;font-size:15px;color:var(--paper);white-space:nowrap}
-
-  /* ---- FAQ ---- */
-  .faq{display:grid;gap:14px;margin-top:40px}
-  .qa{border-radius:14px;padding:24px 26px}
-  .qa h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:19px;letter-spacing:0;text-transform:none;color:var(--paper);margin-bottom:8px}
-  .qa p{font-size:16px;color:rgba(240,240,238,.78)}
-
-  /* ---- final CTA ---- */
-  .final{background:linear-gradient(120% 120% at 50% 0%,var(--purple),var(--ink));text-align:center}
-  .final h2{font-size:clamp(38px,6vw,68px);max-width:16ch;margin:0 auto 18px}
-  .final p{color:var(--lavender);max-width:48ch;margin:0 auto 30px;font-size:19px}
-
-  /* ---- footer (matches homepage footer exactly) ---- */
-  footer.site{padding:44px 0;background:#0a0a0a;border-top:1px solid var(--line)}
-  .f-inner{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px}
-  .f-logo{display:block;height:48px;width:auto}
-  .f-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 56px}.f-col{display:flex;flex-direction:column;align-items:flex-start}.f-head{margin-bottom:8px;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime)}.f-links a.f-mail{font-size:12px;letter-spacing:.3px;text-transform:none}@media (max-width:860px){.f-links{width:100%}}@media (max-width:600px){.f-links{grid-template-columns:1fr 1fr;gap:28px 20px}.f-connect{grid-column:1/-1}}
-  .f-links a{padding:7px 0;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#8a8a8a;text-decoration:none;transition:color .2s}
-  .f-links a:hover{color:var(--lime)}
-  .f-copy{font-size:10px;color:#7a7a7a}
-  .f-nap{font-size:13px;color:var(--lavender);margin-top:14px;max-width:44ch}
-  .f-nap a{color:var(--lavender);text-decoration:underline}
-
-  @media (max-width:600px){
-    body{font-size:17px}
-    section.block{padding:56px 0}
-    .step{grid-template-columns:60px 1fr;gap:14px;padding:22px 20px}
-    .step .n{font-size:40px}
-    .trust .wrap{grid-template-columns:repeat(2,1fr)}
-    .trust .item{border-right:1px solid rgba(0,0,0,.1)}
-    .trust .item:nth-child(2n){border-right:none}
-    .trust .item:nth-child(n+3){border-top:1px solid rgba(0,0,0,.1)}
-  }
-</style>
+<link rel="stylesheet" href="/css/inner.css">
 </head>
 
 <body>
@@ -336,279 +177,233 @@
 
 <main>
 
-  <!-- ============ HERO ============ -->
+  <!-- ============ HERO: real pixel map ============ -->
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Real Estate &amp; Hospitality · Mumbai</p>
-      <h1>Real Estate Marketing Agency in Mumbai</h1>
-      <p class="sub">A full-service real estate marketing agency for Mumbai developers. Cinematic video, social media, influencer campaigns and performance marketing on one retainer, built only for real estate and hospitality brands.</p>
-      <div class="cta-row">
-        <a href="#contact" class="btn btn-primary">Get my free project plan</a>
-        <a href="https://wa.me/919005631414" class="btn btn-ghost">Talk on WhatsApp</a>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="coord">19.0760° N, 72.8777° E</span>
+        <h1>Real Estate Marketing Agency in Mumbai</h1>
+        <p class="sub">A full-service real estate marketing agency for Mumbai developers. Cinematic video, social media, influencer campaigns and performance marketing on one retainer, built only for real estate and hospitality brands.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-primary">Get my free project plan</a>
+          <a href="https://wa.me/919005631414" class="btn btn-ghost">Talk on WhatsApp</a>
+        </div>
+        <p class="where">Our studio is in Ghatkopar West, and we shoot across Mumbai and Thane. <a href="/about/">Meet the team</a></p>
       </div>
+      <figure class="map" style="--map-w:540px">
+          <img src="/Pics/maps/mumbai.png" width="540" height="738" alt="Map of Mumbai and Thane marking where Social Smiths has worked: Ghatkopar: our studio; Bandra West; Goregaon: Oberoi Garden City; Chembur: One Uttam; Thane: Kalpataru Parkcity" decoding="async" fetchpriority="high">
+          <div class="pin studio" style="left:44.35%;top:51.77%"><i></i><span>Ghatkopar: our studio</span></div><div class="pin flip" style="left:20.67%;top:59.47%"><i></i><span>Bandra West</span></div><div class="pin" style="left:30.23%;top:33.76%"><i></i><span>Goregaon: Oberoi Garden City</span></div><div class="pin" style="left:40.58%;top:60.27%"><i></i><span>Chembur: One Uttam</span></div><div class="pin flip" style="left:67.63%;top:18.82%"><i></i><span>Thane: Kalpataru Parkcity</span></div>
+          <figcaption>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</figcaption>
+        </figure>
     </div>
   </section>
 
-  <!-- ============ TRUST STRIP ============ -->
-  <section class="trust" aria-label="Credentials">
-    <div class="wrap">
-      <div class="item">
-        <span class="num">1000+</span>
-        <span class="lbl">Properties filmed</span>
-      </div>
-      <div class="item">
-        <span class="num">₹500Cr+</span>
-        <span class="lbl">Property value showcased</span>
-      </div>
-      <div class="item">
-        <span class="num">3X</span>
-        <span class="lbl">Average engagement rate</span>
-      </div>
-      <div class="item">
-        <span class="num">145K+</span>
-        <span class="lbl">Founder Instagram followers</span>
-      </div>
+  <!-- ============ MARKET ============ -->
+  <section class="market">
+    <div class="wrap market-grid">
+      <h2>Generic agencies don't understand property</h2>
+      <div class="prose"><p>A great location doesn't sell itself anymore. Buyers compare projects on Instagram and Google before they ever call your sales gallery. Most agencies hand real estate the same templated reels and stock captions they give every other client — content that looks like everyone else's and brings leads that never convert. Property marketing needs people who actually understand developers, buyers and the way Mumbai's micro-markets behave.</p></div>
     </div>
   </section>
 
-  <!-- ============ PROBLEM ============ -->
-  <section class="block">
+  <!-- ============ FOOTAGE ============ -->
+  <section class="footage" aria-labelledby="footage-h">
     <div class="wrap">
-      <p class="kicker">The problem</p>
-      <h2 class="title">Generic agencies don't understand property</h2>
-      <p class="lead">A great location doesn't sell itself anymore. Buyers compare projects on Instagram and Google before they ever call your sales gallery. Most agencies hand real estate the same templated reels and stock captions they give every other client — content that looks like everyone else's and brings leads that never convert. Property marketing needs people who actually understand developers, buyers and the way Mumbai's micro-markets behave.</p>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  <section class="block" style="padding-top:0">
-    <div class="wrap">
-      <p class="kicker">What we do</p>
-      <h2 class="title">A full real estate marketing team, on one retainer</h2>
-      <p class="lead">Everything a developer or hospitality brand needs to launch and sell — handled end-to-end, so you brief once and we run the rest.</p>
-      <div class="grid">
-        <div class="svc">
-          <h3>Cinematic property video</h3>
-          <p>Walkthroughs, drone, lifestyle films and vertical reels shot on location. The kind of footage that makes a project feel premium before anyone visits.</p>
-        </div>
-        <div class="svc">
-          <h3>Social media management</h3>
-          <p>Strategy, content calendars, reels and captions in a Mumbai voice — published consistently so your project stays top-of-feed through the whole launch.</p>
-        </div>
-        <div class="svc">
-          <h3>Influencer campaigns</h3>
-          <p>End-to-end creator partnerships — from shortlisting and briefing to delivery — that put your project in front of buyers through voices they already trust.</p>
-        </div>
-        <div class="svc">
-          <h3>Performance marketing</h3>
-          <p>Paid campaigns built around site visits and qualified enquiries — targeting, creative testing and lead tracking, reported on outcomes rather than impressions.</p>
-        </div>
-        <div class="svc">
-          <h3>Launch &amp; lead content</h3>
-          <p>Project teasers, pricing-education content and creatives designed to pull in high-intent buyers, not just views.</p>
+      <div class="footage-head">
+        <h2 id="footage-h">Shot in Mumbai</h2>
+        <p>Reels and films from our Mumbai shoots. Each one opens the original post.</p>
+      </div>
+      <ul class="strip">
+          <li><a href="https://www.instagram.com/reel/DIyeVhTt57d/" target="_blank" rel="noopener"><img src="/Pics/cities/mumbai-bandra-west.webp" width="370" height="675" alt="Bandra West sea-view home" loading="lazy" decoding="async"><span class="cap">Bandra West sea-view home</span><span class="src">Watch on Instagram</span></a></li>
+          <li><a href="https://instagram.com/reel/Dakg1g-O601/" target="_blank" rel="noopener"><img src="/Pics/cities/mumbai-oberoi-garden-city.webp" width="370" height="675" alt="Oberoi Garden City from the air" loading="lazy" decoding="async"><span class="cap">Oberoi Garden City from the air</span><span class="src">Watch on Instagram</span></a></li>
+          <li><a href="https://instagram.com/reel/DbneDApMNun/" target="_blank" rel="noopener"><img src="/Pics/cities/mumbai-godrej-five-gardens.webp" width="370" height="675" alt="Godrej Five Gardens show flat" loading="lazy" decoding="async"><span class="cap">Godrej Five Gardens show flat</span><span class="src">Watch on Instagram</span></a></li>
+          <li><a href="https://instagram.com/reel/Db8KzhnM20U/" target="_blank" rel="noopener"><img src="/Pics/cities/mumbai-one-uttam-chembur.webp" width="370" height="675" alt="One Uttam, Chembur, with Ravi Kewalramani" loading="lazy" decoding="async"><span class="cap">One Uttam, Chembur, with Ravi Kewalramani</span><span class="src">Watch on Instagram</span></a></li>
+          <li><a href="https://instagram.com/reel/DPvSbpSiDrI/" target="_blank" rel="noopener"><img src="/Pics/cities/mumbai-per-square-feet.webp" width="370" height="675" alt="Per Square Feet, our Mumbai pricing series" loading="lazy" decoding="async"><span class="cap">Per Square Feet, our Mumbai pricing series</span><span class="src">Watch on Instagram</span></a></li>
+          <li><a href="https://www.instagram.com/reel/DbTCdAfsk4v/" target="_blank" rel="noopener"><img src="/Pics/cities/mumbai-domo-decodes.webp" width="370" height="675" alt="DOMO Decodes, a brand series" loading="lazy" decoding="async"><span class="cap">DOMO Decodes, a brand series</span><span class="src">Watch on Instagram</span></a></li>
+      </ul>
+      <div class="logo-wall">
+        <h3>Developers and projects we&#8217;ve filmed here</h3>
+        <div class="logos">
+          <img src="/portfolio/assets/logo-mumbai1-1.webp" alt="K Raheja Corp" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai1-2.webp" alt="Shree Krishna Group" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai1-3.webp" alt="Kohinoor Square" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai1-4.webp" alt="Four Seasons" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai1-5.webp" alt="DLH" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai1-6.webp" alt="Kalpataru Parkcity Thane" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai2-1.webp" alt="Aspect Realty" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai2-2.webp" alt="Supreme" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai2-3.webp" alt="Lodha" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai2-4.webp" alt="Parinee" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-mumbai2-5.webp" alt="Oberoi Realty" loading="lazy" decoding="async">
+          <img src="/portfolio/assets/logo-midday-1.webp" alt="Mid-day Hot Property Exhibition" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ WHY US ============ -->
-  <section class="block why">
+  <!-- ============ CREDITS ============ -->
+  <section class="credits compact">
     <div class="wrap">
-      <p class="kicker">Why Social Smiths</p>
-      <h2 class="title">Built by people who shoot property for a living</h2>
-      <p class="lead">Social Smiths was founded by Brendan Dsouza, a Mumbai real estate cinematographer, alongside Prarit Singh. That's the difference — your content is made by people who spend their week on site at real projects, not a generalist team learning real estate on your budget.</p>
-      <div class="points">
-        <div class="point">
-          <h3>A real estate creator at the helm</h3>
-          <p>Our founder runs @shotbybrendan_, one of Mumbai's most-followed real estate content channels, and was named Mid-Day's Emerging Real Estate Influencer 2026.</p>
+      <h2>Developments we've filmed</h2>
+      <p class="intro">500+ projects shot across Mumbai, <a href="../real-estate-marketing-agency-pune/">Pune, Lonavala</a>, <a href="../real-estate-marketing-agency-delhi-ncr/">Delhi NCR, Gurugram</a>, <a href="../real-estate-marketing-agency-indore/">Indore</a>, <a href="../real-estate-marketing-agency-coimbatore/">Coimbatore</a>, <a href="../real-estate-marketing-agency-goa/">Goa</a> and Dubai — including developments by some of the most recognised names in real estate.</p>
+      <div class="credit-groups">
+        <div class="credit-group">
+          <h3>Mumbai & Thane</h3>
+          <ul>
+            <li>Lodha</li>
+            <li>Oberoi Realty</li>
+            <li>K Raheja Corp</li>
+            <li>Godrej Properties</li>
+            <li>The Wadhwa Group</li>
+            <li>Kalpataru</li>
+            <li>Shree Krishna Group</li>
+            <li>Four Seasons Private Residences</li>
+            <li>Kohinoor Square</li>
+            <li>Avighna</li>
+            <li>Aspect Realty</li>
+            <li>DLH</li>
+            <li>Supreme</li>
+            <li>Parinee</li>
+          </ul>
         </div>
-        <div class="point">
-          <h3>Video produced in-house</h3>
-          <p>We don't outsource the shoot. Direction, camera, drone and edit sit under one roof, so quality and turnaround stay in our control.</p>
-        </div>
-        <div class="point">
-          <h3>We speak Mumbai</h3>
-          <p>Hinglish hooks, local micro-market knowledge and content tuned to how buyers here actually scroll, search and decide.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROCESS ============ -->
-  <section class="block">
-    <div class="wrap">
-      <p class="kicker">How it works</p>
-      <h2 class="title">From brief to booked, in four steps</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="n">01</span>
-          <div>
-            <h3>Understand the project</h3>
-            <p>We start with your project, pricing and buyer profile to define the right audience and positioning before any camera comes out.</p>
-          </div>
-        </div>
-        <div class="step">
-          <span class="n">02</span>
-          <div>
-            <h3>Plan the creative &amp; media</h3>
-            <p>A tailored content plan, creative direction and launch calendar — mapped to your timeline so every phase has a purpose.</p>
-          </div>
-        </div>
-        <div class="step">
-          <span class="n">03</span>
-          <div>
-            <h3>Produce &amp; publish</h3>
-            <p>We shoot, edit and post — cinematic video, reels and campaigns going live consistently across the launch window.</p>
-          </div>
-        </div>
-        <div class="step">
-          <span class="n">04</span>
-          <div>
-            <h3>Track &amp; refine</h3>
-            <p>We watch what's driving enquiries and double down on it, so spend follows the content that actually moves buyers.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DEVELOPMENTS FILMED ============ -->
-  <section class="block" style="padding-top:0">
-    <div class="wrap">
-      <p class="kicker">Across India &amp; Dubai</p>
-      <h2 class="title">Developments we've filmed</h2>
-      <p class="lead">500+ projects shot across Mumbai, <a href="../real-estate-marketing-agency-pune/">Pune, Lonavala</a>, <a href="../real-estate-marketing-agency-delhi-ncr/">Delhi NCR, Gurugram</a>, <a href="../real-estate-marketing-agency-indore/">Indore</a>, <a href="../real-estate-marketing-agency-coimbatore/">Coimbatore</a>, <a href="../real-estate-marketing-agency-goa/">Goa</a> and Dubai — including developments by some of the most recognised names in real estate.</p>
-      <div class="markets">
-        <div class="market-group">
-          <h3>Mumbai &amp; Thane</h3>
-          <div class="tag-row">
-            <span class="dev-tag">Lodha</span>
-            <span class="dev-tag">Oberoi Realty</span>
-            <span class="dev-tag">K Raheja Corp</span>
-            <span class="dev-tag">Godrej Properties</span>
-            <span class="dev-tag">The Wadhwa Group</span>
-            <span class="dev-tag">Kalpataru</span>
-            <span class="dev-tag">Shree Krishna Group</span>
-            <span class="dev-tag">Four Seasons Private Residences</span>
-            <span class="dev-tag">Kohinoor Square</span>
-            <span class="dev-tag">Avighna</span>
-            <span class="dev-tag">Aspect Realty</span>
-            <span class="dev-tag">DLH</span>
-            <span class="dev-tag">Supreme</span>
-            <span class="dev-tag">Parinee</span>
-          </div>
-        </div>
-        <div class="market-group">
+        <div class="credit-group">
           <h3><a href="../real-estate-marketing-agency-dubai/" style="color:inherit">Dubai</a></h3>
-          <div class="tag-row">
-            <span class="dev-tag">Emaar</span>
-            <span class="dev-tag">Sobha</span>
-            <span class="dev-tag">Damac</span>
-            <span class="dev-tag">Atlantis The Royal</span>
-            <span class="dev-tag">One Za'abeel</span>
-            <span class="dev-tag">Serenia</span>
-            <span class="dev-tag">Bugatti Residences</span>
-          </div>
+          <ul>
+            <li>Emaar</li>
+            <li>Sobha</li>
+            <li>Damac</li>
+            <li>Atlantis The Royal</li>
+            <li>One Za'abeel</li>
+            <li>Serenia</li>
+            <li>Bugatti Residences</li>
+          </ul>
         </div>
-        <div class="market-group">
-          <h3>Delhi NCR &amp; Lonavala</h3>
-          <div class="tag-row">
-            <span class="dev-tag">DLF</span>
-            <span class="dev-tag">M3M</span>
-            <span class="dev-tag">The Westin Residences</span>
-            <span class="dev-tag">The Amaryllis, Central Delhi</span>
-            <span class="dev-tag">Shekhawati Villas</span>
-            <span class="dev-tag">Amarja Hills</span>
-            <span class="dev-tag">Doodle Homes</span>
-          </div>
+        <div class="credit-group">
+          <h3>Delhi NCR & Lonavala</h3>
+          <ul>
+            <li>DLF</li>
+            <li>M3M</li>
+            <li>The Westin Residences</li>
+            <li>The Amaryllis, Central Delhi</li>
+            <li>Shekhawati Villas</li>
+            <li>Amarja Hills</li>
+            <li>Doodle Homes</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ TESTIMONIALS ============ -->
-  <section class="block" style="padding-top:0">
+  <!-- ============ SHOT LIST ============ -->
+  <section class="paper" aria-labelledby="shots-h">
+    <div class="shotlist">
+      <div class="wrap">
+        <h2 id="shots-h">A full real estate marketing team, on one retainer</h2>
+        <ul class="shots">
+        <li class="shot"><h3>Cinematic property video</h3><p>Walkthroughs, drone, lifestyle films and vertical reels shot on location. The kind of footage that makes a project feel premium before anyone visits.</p></li>
+        <li class="shot"><h3>Social media management</h3><p>Strategy, content calendars, reels and captions in a Mumbai voice — published consistently so your project stays top-of-feed through the whole launch.</p></li>
+        <li class="shot"><h3>Influencer campaigns</h3><p>End-to-end creator partnerships — from shortlisting and briefing to delivery — that put your project in front of buyers through voices they already trust.</p></li>
+        <li class="shot"><h3>Performance marketing</h3><p>Paid campaigns built around site visits and qualified enquiries — targeting, creative testing and lead tracking, reported on outcomes rather than impressions.</p></li>
+        <li class="shot"><h3>Launch & lead content</h3><p>Project teasers, pricing-education content and creatives designed to pull in high-intent buyers, not just views.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="process">
+      <div class="wrap">
+        <h2>From brief to booked, in four steps</h2>
+        <ol class="steps">
+        <li><h3>Understand the project</h3><p>We start with your project, pricing and buyer profile to define the right audience and positioning before any camera comes out.</p></li>
+        <li><h3>Plan the creative & media</h3><p>A tailored content plan, creative direction and launch calendar — mapped to your timeline so every phase has a purpose.</p></li>
+        <li><h3>Produce & publish</h3><p>We shoot, edit and post — cinematic video, reels and campaigns going live consistently across the launch window.</p></li>
+        <li><h3>Track & refine</h3><p>We watch what's driving enquiries and double down on it, so spend follows the content that actually moves buyers.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <h2>Built by people who shoot property for a living</h2>
+        <p class="lead">Social Smiths was founded by Brendan Dsouza, a Mumbai real estate cinematographer, alongside Prarit Singh. That's the difference — your content is made by people who spend their week on site at real projects, not a generalist team learning real estate on your budget.</p>
+      </div>
+      <dl class="notes">
+          <div class="note"><dt>A real estate creator at the helm</dt><dd>Our founder runs @shotbybrendan_, one of Mumbai's most-followed real estate content channels, and was named Mid-Day's Emerging Real Estate Influencer 2026.</dd></div>
+          <div class="note"><dt>Video produced in-house</dt><dd>We don't outsource the shoot. Direction, camera, drone and edit sit under one roof, so quality and turnaround stay in our control.</dd></div>
+          <div class="note"><dt>We speak Mumbai</dt><dd>Hinglish hooks, local micro-market knowledge and content tuned to how buyers here actually scroll, search and decide.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ CLIENT VOICES ============ -->
+  <section class="voices">
     <div class="wrap">
-      <p class="kicker">Client love</p>
-      <h2 class="title">What clients say</h2>
-      <p class="lead">Real feedback from the developers and brands we've worked with.</p>
-      <div class="testimonials">
-        <div class="t-card">
-          <div class="t-head">
-            <span class="avatar" style="background:#4a2a8f">MA</span>
-            <div>
-              <div class="t-name">Mayank Agarwal</div>
-              <div class="t-role">Founder, Influencer · 1.3M followers · Mumbai</div>
-            </div>
-          </div>
-          <div class="stars">★★★★★</div>
-          <p class="quote">"Prarit and Brendan are brilliant at what they do. They're running a great creative boutique agency for real estate folks!"</p>
-        </div>
-        <div class="t-card">
-          <div class="t-head">
-            <span class="avatar" style="background:#25744a">PJ</span>
-            <div>
-              <div class="t-name">Pranali Jagasia</div>
-              <div class="t-role">Marketing Director, SKG Group · Mumbai &amp; Dubai</div>
-            </div>
-          </div>
-          <div class="stars">★★★★★</div>
-          <p class="quote">"We recently worked with Social Smiths for influencer campaigns for our upcoming projects. The team was very efficient and professional. We received everything from the script to the final content very promptly. The final outcome was great and we would definitely work with them again. Highly recommend!"</p>
-        </div>
-        <div class="t-card">
-          <div class="t-head">
-            <span class="avatar" style="background:#a8462e">NK</span>
-            <div>
-              <div class="t-name">Nikhil Kapoor</div>
-              <div class="t-role">Director, Kapoor Developments · Gurgaon</div>
-            </div>
-          </div>
-          <div class="stars">★★★★★</div>
-          <p class="quote">"Social Smiths took our property listings from ordinary to extraordinary. Their creative approach to real estate content helped us close deals faster. The production quality is cinema-level, and the ROI speaks for itself. This is how modern real estate marketing should be done."</p>
-        </div>
+      <h2>What clients say</h2>
+      <div class="voice-list">
+      <figure class="voice">
+        <blockquote>Prarit and Brendan are brilliant at what they do. They&#x27;re running a great creative boutique agency for real estate folks!</blockquote>
+        <figcaption class="who"><strong>Mayank Agarwal</strong>, Founder, Influencer, 1.3M followers, Mumbai</figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote>We recently worked with Social Smiths for influencer campaigns for our upcoming projects. The team was very efficient and professional. We received everything from the script to the final content very promptly. The final outcome was great and we would definitely work with them again. Highly recommend!</blockquote>
+        <figcaption class="who"><strong>Pranali Jagasia</strong>, Marketing Director, SKG Group, Mumbai &amp; Dubai</figcaption>
+      </figure>
+      <figure class="voice">
+        <blockquote>Social Smiths took our property listings from ordinary to extraordinary. Their creative approach to real estate content helped us close deals faster. The production quality is cinema-level, and the ROI speaks for itself. This is how modern real estate marketing should be done.</blockquote>
+        <figcaption class="who"><strong>Nikhil Kapoor</strong>, Director, Kapoor Developments, Gurgaon</figcaption>
+      </figure>
       </div>
     </div>
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="block why">
-    <div class="wrap">
-      <p class="kicker">Questions</p>
-      <h2 class="title">Real estate marketing in Mumbai — answered</h2>
-      <div class="faq">
-        <div class="qa">
-          <h3>What does a real estate marketing agency do?</h3>
-          <p>A real estate marketing agency promotes property projects to buyers using video, social media, paid ads, influencer campaigns and lead-generation funnels. Social Smiths handles all of this end-to-end for developers and hospitality brands in Mumbai — from creative direction and shoots to publishing and lead tracking.</p>
-        </div>
-        <div class="qa">
-          <h3>How much does real estate marketing cost in Mumbai?</h3>
-          <p>It's usually billed as a monthly retainer scoped to the project's size, location and launch timeline. Social Smiths works on a monthly retainer with scope set per project — book a call for a custom quote. Our <a href="../how-to-choose-a-real-estate-marketing-agency-mumbai/">guide to choosing a Mumbai real estate agency</a> explains what drives the cost.</p>
-        </div>
-        <div class="qa">
-          <h3>Which areas of Mumbai do you cover?</h3>
-          <p>We work with real estate and hospitality brands across Mumbai — South Mumbai, the Western and Central suburbs, Thane and Navi Mumbai.</p>
-        </div>
-        <div class="qa">
-          <h3>What makes Social Smiths different from other agencies?</h3>
-          <p>We're led by a working real estate cinematographer, so video is produced in-house instead of outsourced. We focus only on real estate and hospitality, and our founder runs one of Mumbai's most-followed real estate content channels — your content is built by people who shoot property for a living.</p>
-        </div>
-        <div class="qa">
-          <h3>Do you work with brokers and channel partners, or only developers?</h3>
-          <p>Both. We work with developers on full project launches, and with brokers, channel partners and hospitality brands who need ongoing content, reels and lead generation.</p>
-        </div>
+  <section class="paper faq-sec">
+    <div class="wrap faq-grid">
+      <h2>Questions about real estate marketing in Mumbai</h2>
+      <div class="faq-list">
+          <details open>
+            <summary><h3>What does a real estate marketing agency do?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <p>A real estate marketing agency promotes property projects to buyers using video, social media, paid ads, influencer campaigns and lead-generation funnels. Social Smiths handles all of this end-to-end for developers and hospitality brands in Mumbai — from creative direction and shoots to publishing and lead tracking.</p>
+          </details>
+          <details>
+            <summary><h3>How much does real estate marketing cost in Mumbai?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <p>It's usually billed as a monthly retainer scoped to the project's size, location and launch timeline. Social Smiths works on a monthly retainer with scope set per project — book a call for a custom quote. Our <a href="../how-to-choose-a-real-estate-marketing-agency-mumbai/">guide to choosing a Mumbai real estate agency</a> explains what drives the cost.</p>
+          </details>
+          <details>
+            <summary><h3>Which areas of Mumbai do you cover?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <p>We work with real estate and hospitality brands across Mumbai — South Mumbai, the Western and Central suburbs, Thane and Navi Mumbai.</p>
+          </details>
+          <details>
+            <summary><h3>What makes Social Smiths different from other agencies?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <p>We're led by a working real estate cinematographer, so video is produced in-house instead of outsourced. We focus only on real estate and hospitality, and our founder runs one of Mumbai's most-followed real estate content channels — your content is built by people who shoot property for a living.</p>
+          </details>
+          <details>
+            <summary><h3>Do you work with brokers and channel partners, or only developers?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <p>Both. We work with developers on full project launches, and with brokers, channel partners and hospitality brands who need ongoing content, reels and lead generation.</p>
+          </details>
       </div>
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="block final" id="contact">
-    <div class="wrap">
-      <h2>Let's make your next launch the one everyone talks about</h2>
-      <p>Tell us about your project and we'll send back a free, no-obligation marketing plan built for it.</p>
-      <div class="cta-row" style="justify-content:center">
-        <a href="mailto:info@socialsmiths.in?subject=Real%20estate%20marketing%20enquiry" class="btn btn-primary">Get my free project plan</a>
-        <a href="https://wa.me/919005631414" class="btn btn-ghost">Talk on WhatsApp</a>
+  <!-- ============ CALL SHEET ============ -->
+  <section class="callsheet" id="contact">
+    <div class="wrap callsheet-grid">
+      <div>
+        <h2>Let's make your next launch the one everyone talks about</h2>
+        <p class="lede">Tell us about your project and we'll send back a free, no-obligation marketing plan built for it.</p>
+        <div class="cta-row">
+          <a href="mailto:info@socialsmiths.in?subject=Real%20estate%20marketing%20enquiry" class="btn btn-ink">Get my free project plan</a>
+          <a href="https://wa.me/919005631414" class="btn btn-ink-ghost">Talk on WhatsApp</a>
+        </div>
       </div>
+      <dl class="sheet" aria-label="Call sheet">
+        <div><dt>Location</dt><dd>Mumbai and Thane</dd></div>
+        <div><dt>Base</dt><dd>Ghatkopar West, Mumbai</dd></div>
+        <div><dt>Hours</dt><dd>Mon&#8211;Fri 9&#8211;6, Sat 9&#8211;5 IST</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+919005631414">+91 90056 31414</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@socialsmiths.in">info@socialsmiths.in</a></dd></div>
+      </dl>
     </div>
   </section>
 

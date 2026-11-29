@@ -279,6 +279,16 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 .fit .more a { color: var(--lime); text-underline-offset: 3px; }
 .shotlist .lede { margin-top: 18px; color: var(--ink-soft); font-size: 18px; max-width: 46ch; }
 
+
+/* ================= PROFILE ================= */
+.portrait { justify-self: center; width: 100%; max-width: 440px; margin: 0; }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; box-shadow: 8px 8px 0 #000; }
+.portrait .sheet { margin-top: 22px; background: #000; border-color: #000; color: #fff; }
+.portrait .sheet div { border-bottom-color: rgba(255,255,255,.18); }
+.portrait .sheet dt { border-right-color: rgba(255,255,255,.18); color: var(--lime); }
+.portrait .sheet a { color: #fff; }
+.press-two { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; margin-top: 36px; }
+
 /* ================= FOOTER ================= */
 footer.site { padding: 44px 0; background: #0a0a0a; border-top: 1px solid var(--rule-dark); }
 .f-inner { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
@@ -295,7 +305,7 @@ footer.site { padding: 44px 0; background: #0a0a0a; border-top: 1px solid var(--
 
 /* ================= responsive ================= */
 @media (max-width: 1000px) {
-  .hero-grid, .market-grid, .why-grid, .faq-grid, .callsheet-grid, .shotlist .wrap, .founders-grid, .press-grid, .visit-grid, .qlist, .fit-grid { grid-template-columns: 1fr; }
+  .hero-grid, .market-grid, .why-grid, .faq-grid, .callsheet-grid, .shotlist .wrap, .founders-grid, .press-grid, .visit-grid, .qlist, .fit-grid, .press-two { grid-template-columns: 1fr; }
   .shotlist h2 { position: static; }
   .map { max-width: 520px; }
 }

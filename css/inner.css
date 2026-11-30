@@ -313,6 +313,20 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 .press-feature .press-link, .press-sec figcaption a { color: var(--lime); text-underline-offset: 3px; }
 .press-wide { margin: 40px 0 0; max-width: 900px; }
 
+/* ================= GUIDE GRAPHICS ================= */
+.shot.has-icon { grid-template-columns: 44px minmax(0, 5fr) minmax(0, 7fr); }
+.shot .pxi { width: 36px; height: 36px; fill: var(--purple); align-self: start; margin-top: 2px; }
+.guide-reels { padding-top: 0; }
+.reel-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 250px)); gap: 22px; }
+.reel-cards img { height: auto; }
+.reel-cards a { text-decoration: none; display: block; }
+.reel-cards img { width: 100%; aspect-ratio: 269 / 365; object-fit: cover; border-radius: 16px; border: 3px solid #1b1b1b; background: #151515; transition: transform .15s ease-out; }
+.reel-cards a:hover img { transform: translateY(-3px); }
+.reel-cards .cap { display: block; margin-top: 12px; font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--on-dark); }
+.reel-cards .src { display: block; font-size: 13px; color: var(--lime); margin-top: 4px; }
+.fit-map { margin: 40px 0 0; justify-self: start; max-width: 440px; }
+.fit .map figcaption { text-align: left; }
+
 /* ================= FOOTER ================= */
 footer.site { padding: 44px 0; background: #0a0a0a; border-top: 1px solid var(--rule-dark); }
 .f-inner { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
@@ -340,6 +354,9 @@ footer.site { padding: 44px 0; background: #0a0a0a; border-top: 1px solid var(--
   .pin span { padding: 3px 5px; }
   .pin.city span { font-size: 12px; }
   .shot, .note { grid-template-columns: 1fr; }
+  .shot.has-icon { grid-template-columns: 40px minmax(0, 1fr); }
+  .reel-cards { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .shot.has-icon p { grid-column: 2; }
   .founder { grid-template-columns: 96px minmax(0, 1fr); }
   .founder img { width: 96px; }
   .faq-list details p { padding-right: 0; }

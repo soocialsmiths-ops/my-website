@@ -2775,13 +2775,13 @@
 
       <div class="ss-callout ss-intro" data-show="0" data-hide="0.10">
         <div class="hero-cloud-wrap" aria-hidden="true">
-          <video class="hero-cloud-video active" id="hero-cloud-video-a" muted playsinline autoplay preload="auto">
+          <video class="hero-cloud-video" id="hero-cloud-video-a" muted playsinline autoplay preload="auto">
             <source src="Videos/clouds-alpha.mov" type='video/mp4; codecs="hvc1"'>
-            <source src="Videos/clouds-alpha.webm" type="video/webm">
+            <source src="Videos/clouds-alpha-640.webm" type="video/webm">
           </video>
           <video class="hero-cloud-video" id="hero-cloud-video-b" muted playsinline preload="metadata">
             <source src="Videos/clouds-alpha.mov" type='video/mp4; codecs="hvc1"'>
-            <source src="Videos/clouds-alpha.webm" type="video/webm">
+            <source src="Videos/clouds-alpha-640.webm" type="video/webm">
           </video>
         </div>
         <div class="hero-birds" aria-hidden="true"></div>
@@ -3375,17 +3375,7 @@
             <div class="t-name">Nikhil Kapoor</div>
             <div class="t-role">Director, Kapoor Developments &middot; Gurgaon</div>
           </div>
-          <svg class="t-google-icon" viewBox="0 0 48 48">
-            <path fill="#FFC107"
-              d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
-            <path fill="#FF3D00"
-              d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
-            <path fill="#4CAF50"
-              d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
-            <path fill="#1976D2"
-              d="M43.611,20.083L43.595,20L42,20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
-          </svg>
-        </div>
+          </div>
         <div class="t-stars">
           <svg viewBox="0 0 24 24" fill="#FBBC04">
             <path
@@ -3632,6 +3622,8 @@
         }
       }
 
+      // fade the first copy in once it is actually playing (keeps the page's first paint light)
+      a.addEventListener('playing', () => { if (active === a && !swapping) a.classList.add('active'); }, { once: true });
       a.addEventListener('timeupdate', onTimeUpdate);
       b.addEventListener('timeupdate', onTimeUpdate);
 
@@ -3957,12 +3949,12 @@
       // Real client reviews only — add more objects here as you collect them.
       const reviews = [
         {
-          initials: 'MA', color: 'p1', name: 'Mayank Agarwal',
+          initials: 'MA', color: 'p1', name: 'Mayank Agarwal', google: true,
           role: 'Founder, Influencer - 1.3M followers &middot; Mumbai',
           text: "Prarit and Brendan are brilliant at what they do. They're running a great creative boutique agency for real estate folks!"
         },
         {
-          initials: 'PJ', color: 'p2', name: 'Pranali Jagasia',
+          initials: 'PJ', color: 'p2', name: 'Pranali Jagasia', google: true,
           role: 'Marketing Director, SKG Group &middot; Mumbai & Dubai',
           text: "We recently worked with SocialSmiths for influencer campaigns for our upcoming projects. The team was very efficient and professional. We received everything from the script to the final content very promptly. The final outcome was great and we would definitely work with them again. Highly recommend!"
         },
@@ -3980,7 +3972,7 @@
               <div class="t-name">${r.name}</div>
               <div class="t-role">${r.role}</div>
             </div>
-            ${G_ICON}
+            ${r.google ? G_ICON : ''}
           </div>
           <div class="t-stars">${STARS}</div>
           <p class="t-text">${r.text}</p>`;

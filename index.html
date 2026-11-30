@@ -132,7 +132,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preload" as="image" href="Videos/frames/frame_0001.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="Videos/frames-d/frame_0001.webp" type="image/webp" fetchpriority="high" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="Videos/frames-m/frame_0001.webp" type="image/webp" fetchpriority="high" media="(max-aspect-ratio: 1/1)">
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
@@ -4152,7 +4153,17 @@
     // ── SCROLL STOP ANIMATION ──────────────────────────────────────
     (function () {
       const FRAME_COUNT = 452;
-      const FRAMES_DIR = 'Videos/frames/';
+      // Two crops of the same 4K source: landscape (16:9) for laptops and
+      // desktops, and a centre 9:16 crop for phones, so a portrait screen gets
+      // real pixels instead of a stretched slice of a wide frame. The media
+      // queries match the two <link rel="preload"> tags in <head>.
+      const PORTRAIT = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+      const FRAMES_DIR = PORTRAIT ? 'Videos/frames-m/' : 'Videos/frames-d/';
+      // Sharp when still: while scrolling, the light frames above are drawn;
+      // once scrolling pauses, the full-resolution version of just that one
+      // frame is fetched and drawn over it.
+      const HD_DIR = PORTRAIT ? 'Videos/frames-m-hd/' : 'Videos/frames-d-hd/';
+      const HD_IDLE_MS = 160;
 
       const canvas = document.getElementById('ss-frameCanvas');
       const ctx = canvas.getContext('2d');
@@ -4177,12 +4188,16 @@
         if (canvas.width === W && canvas.height === H) return;
         canvas.width = W;
         canvas.height = H;
-        if (shownFrame >= 0) drawFrame(shownFrame);
+        if (hdShown >= 0 && hdCache.has(hdShown)) drawImg(hdCache.get(hdShown));
+        else if (shownFrame >= 0) drawFrame(shownFrame);
       }
 
       function drawFrame(index) {
-        const img = frames[index];
-        if (!img || !img.complete) return;
+        drawImg(frames[index]);
+      }
+
+      function drawImg(img) {
+        if (!img || !img.complete || !img.naturalWidth) return;
         const cw = canvas.width, ch = canvas.height;
         ctx.clearRect(0, 0, cw, ch);
         const ir = img.naturalWidth / img.naturalHeight;
@@ -4219,7 +4234,7 @@
       }
 
       function showFrame() {
-        if (currentFrame < 0) return;
+        if (currentFrame < 0 || hdShown === currentFrame) return;
         const n = nearestLoaded(currentFrame);
         if (n >= 0 && n !== shownFrame) { shownFrame = n; drawFrame(n); }
       }
@@ -4245,7 +4260,7 @@
         img.decoding = 'async';
         img.onload = () => { frames[i] = img; loaded[i] = 1; onFrameLoaded(i); if (done) done(); };
         img.onerror = () => { if (done) done(); };
-        img.src = FRAMES_DIR + 'frame_' + String(i + 1).padStart(4, '0') + '.webp';
+        img.src = frameSrc(FRAMES_DIR, i);
       }
 
       const ORDER = [];
@@ -4282,6 +4297,32 @@
       function scheduleRemaining() {
         if (document.readyState === 'complete') startRemaining();
         else { window.addEventListener('load', startRemaining); setTimeout(startRemaining, 3000); }
+      }
+
+      // ── Sharp when still ──
+      const hdCache = new Map(); // frame index -> loaded HD image (small LRU)
+      let hdShown = -1, hdWanted = -1, lastFrameChange = 0;
+      function frameSrc(dir, i) { return dir + 'frame_' + String(i + 1).padStart(4, '0') + '.webp'; }
+      function showHD(i) {
+        const img = hdCache.get(i);
+        if (img && i === currentFrame) { drawImg(img); hdShown = i; shownFrame = i; }
+      }
+      function requestHD(i) {
+        if (hdWanted === i) return;
+        hdWanted = i;
+        if (hdCache.has(i)) { showHD(i); return; }
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          hdCache.set(i, img);
+          if (hdCache.size > 6) hdCache.delete(hdCache.keys().next().value);
+          showHD(i);
+        };
+        img.src = frameSrc(HD_DIR, i);
+      }
+      function maybeHD(now) {
+        if (!started || currentFrame < 0 || hdShown === currentFrame) return;
+        if (now - lastFrameChange >= HD_IDLE_MS) requestHD(currentFrame);
       }
 
       loadFrame(0); // needed immediately for the first paint of this section
@@ -4341,7 +4382,12 @@
           canvas.style.transform = '';
         }
         const fi = Math.min(FRAME_COUNT - 1, Math.floor(progress * FRAME_COUNT));
-        if (fi !== currentFrame) { currentFrame = fi; showFrame(); if (started) pump(); }
+        if (fi !== currentFrame) {
+          currentFrame = fi; hdShown = -1; hdWanted = -1; lastFrameChange = performance.now();
+          showFrame(); if (started) pump();
+        } else {
+          maybeHD(performance.now());
+        }
         // Pass -1 when section is fully past so no callout range matches
         updateCallouts(rect.bottom <= 0 ? -1 : progress);
 

@@ -304,6 +304,15 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 .reel-more[open] summary { display: none; }
 @media (max-width: 640px) { .reel-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
 
+.press-feature { margin-top: 36px; padding: 28px 30px 30px; background: #000; box-shadow: 6px 6px 0 rgba(0,0,0,.35); max-width: 900px; }
+.press-src { font-family: var(--pixel); font-size: 12px; color: var(--lime); margin-bottom: 12px; }
+.press-feature h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.02; }
+.press-feature h3 a { color: #fff; text-decoration: none; }
+.press-feature h3 a:hover { color: var(--lime); }
+.press-feature p { color: var(--on-purple-soft); font-size: 17px; margin-top: 14px; max-width: 64ch; }
+.press-feature .press-link, .press-sec figcaption a { color: var(--lime); text-underline-offset: 3px; }
+.press-wide { margin: 40px 0 0; max-width: 900px; }
+
 /* ================= FOOTER ================= */
 footer.site { padding: 44px 0; background: #0a0a0a; border-top: 1px solid var(--rule-dark); }
 .f-inner { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; }

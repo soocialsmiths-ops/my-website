@@ -4321,7 +4321,9 @@
         img.src = frameSrc(HD_DIR, i);
       }
       function maybeHD(now) {
-        if (!started || currentFrame < 0 || hdShown === currentFrame) return;
+        // Frame 1 is the colour-corrected still, already at its own resolution,
+        // so there is no full-resolution version of it to fetch.
+        if (!started || currentFrame <= 0 || hdShown === currentFrame) return;
         if (now - lastFrameChange >= HD_IDLE_MS) requestHD(currentFrame);
       }
 

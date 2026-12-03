@@ -2535,7 +2535,38 @@
     /* CTA row */
     .ss-intro .hero-btns {
       justify-content: flex-start;
-      margin-bottom: 40px;
+      margin-bottom: 26px;
+    }
+
+    /* "As featured by" line under the CTAs (links to /press/) */
+    .hero-featured {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      text-decoration: none;
+      color: rgba(240, 240, 238, 0.86);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .hero-featured .hf-label {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .hero-featured .hf-sep {
+      color: rgba(240, 240, 238, 0.35);
+      font-weight: 400;
+    }
+
+    .hero-featured:hover .hf-names {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* Social proof strip */
@@ -2806,6 +2837,7 @@
             <a href="#contact" class="btn-lime">Get a Proposal</a>
             <a href="#work" class="btn-ghost">See Our Work</a>
           </div>
+          <a class="hero-featured" href="press/"><span class="hf-label">As featured by</span><span class="hf-names">Mid-Day <span class="hf-sep">&middot;</span> Estate Magazine <span class="hf-sep">&middot;</span> The Times of India</span></a>
 
         </div>
       </div>
@@ -3491,6 +3523,7 @@
           <a href="#testimonials">Clients</a>
           <a href="#contact">Contact</a>
           <a href="about/">Our Founders</a>
+          <a href="press/">Press</a>
           <a href="portfolio/">Portfolio</a>
           <a href="how-to-choose-a-real-estate-marketing-agency-mumbai/">Choosing an Agency</a>
         </div>

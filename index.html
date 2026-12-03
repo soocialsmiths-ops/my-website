@@ -2535,38 +2535,68 @@
     /* CTA row */
     .ss-intro .hero-btns {
       justify-content: flex-start;
-      margin-bottom: 26px;
+      margin-bottom: 40px;
     }
 
-    /* "As featured by" line under the CTAs (links to /press/) */
+    /* "As featured by" band along the bottom edge of the opening screen (links to /press/) */
     .hero-featured {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 4px 14px;
+      align-items: center;
+      gap: 8px 28px;
+      padding: 16px 56px;
+      background: rgba(0, 0, 0, 0.5);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       text-decoration: none;
-      color: rgba(240, 240, 238, 0.86);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: .02em;
+      color: rgba(240, 240, 238, 0.9);
     }
 
     .hero-featured .hf-label {
-      font-size: 9px;
-      font-weight: 400;
+      font-size: 10px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--lime);
     }
 
-    .hero-featured .hf-sep {
-      color: rgba(240, 240, 238, 0.35);
-      font-weight: 400;
+    .hero-featured .hf-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 26px;
+      font-size: 15px;
+      letter-spacing: .02em;
     }
 
-    .hero-featured:hover .hf-names {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .hero-featured .hf-more {
+      margin-left: auto;
+      font-size: 13px;
+      color: rgba(240, 240, 238, 0.6);
+    }
+
+    .hero-featured:hover .hf-more {
+      color: var(--lime);
+    }
+
+    @media (max-width: 768px) {
+      .hero-featured {
+        padding: 12px 24px;
+        gap: 4px 18px;
+      }
+
+      .hero-featured .hf-names {
+        gap: 2px 16px;
+        font-size: 13px;
+      }
+
+      .hero-featured .hf-more {
+        display: none;
+      }
     }
 
     /* Social proof strip */
@@ -2837,9 +2867,9 @@
             <a href="#contact" class="btn-lime">Get a Proposal</a>
             <a href="#work" class="btn-ghost">See Our Work</a>
           </div>
-          <a class="hero-featured" href="press/"><span class="hf-label">As featured by</span><span class="hf-names">Mid-Day <span class="hf-sep">&middot;</span> Estate Magazine <span class="hf-sep">&middot;</span> The Times of India</span></a>
 
         </div>
+        <a class="hero-featured" href="press/"><span class="hf-label">As featured by</span><span class="hf-names"><b>Mid-Day</b><b>Estate Magazine</b><b>The Times of India</b></span><span class="hf-more">See our press &#8599;</span></a>
       </div>
 
       <h2 class="sr-only">Real estate digital marketing services</h2>

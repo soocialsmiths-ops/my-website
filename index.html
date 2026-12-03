@@ -2538,28 +2538,30 @@
       margin-bottom: 40px;
     }
 
-    /* "As featured by" band along the bottom edge of the opening screen (links to /press/) */
+    /* "As featured by" glass pill above the headline (links to /press/) */
     .hero-featured {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
+      display: inline-flex;
       align-items: center;
-      gap: 8px 28px;
-      padding: 16px 56px;
-      background: rgba(0, 0, 0, 0.5);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 4px 10px;
+      margin: 0 0 22px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #fff;
       text-decoration: none;
-      color: rgba(240, 240, 238, 0.9);
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .hero-featured:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(193, 255, 114, 0.6);
     }
 
     .hero-featured .hf-label {
-      font-size: 10px;
+      font-size: 9px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--lime);
@@ -2567,35 +2569,26 @@
 
     .hero-featured .hf-names {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px 26px;
-      font-size: 15px;
-      letter-spacing: .02em;
-    }
-
-    .hero-featured .hf-more {
-      margin-left: auto;
+      gap: 0 8px;
       font-size: 13px;
-      color: rgba(240, 240, 238, 0.6);
     }
 
-    .hero-featured:hover .hf-more {
-      color: var(--lime);
+    .hero-featured .hf-names b + b::before {
+      content: '\00B7';
+      margin-right: 8px;
+      opacity: .6;
     }
 
     @media (max-width: 768px) {
       .hero-featured {
-        padding: 12px 24px;
-        gap: 4px 18px;
+        flex-wrap: wrap;
+        border-radius: 16px;
+        padding: 8px 14px;
       }
 
       .hero-featured .hf-names {
-        gap: 2px 16px;
-        font-size: 13px;
-      }
-
-      .hero-featured .hf-more {
-        display: none;
+        flex-wrap: wrap;
+        font-size: 12px;
       }
     }
 
@@ -2856,7 +2849,7 @@
         </div>
         <div class="hero-birds" aria-hidden="true"></div>
         <div class="ss-callout-inner">
-          <span class="ss-callout-label">Real Estate Marketing &nbsp;—&nbsp; Across India &nbsp;·&nbsp; Dubai</span>
+          <a class="hero-featured" href="press/"><span class="hf-label">As featured by</span><span class="hf-names"><b>Mid-Day</b><b>Estate Magazine</b><b>The Times of India</b></span></a>
           <h1 class="ss-callout-title ss-intro-title" aria-label="We make Real Estate Impossible to Ignore.">
             <span aria-hidden="true">We make <br>Real Estate <br><em>Impossible to <span
                 id="type-word">Ignore.</span><span class="type-cursor">|</span></em></span>
@@ -2869,7 +2862,6 @@
           </div>
 
         </div>
-        <a class="hero-featured" href="press/"><span class="hf-label">As featured by</span><span class="hf-names"><b>Mid-Day</b><b>Estate Magazine</b><b>The Times of India</b></span><span class="hf-more">See our press &#8599;</span></a>
       </div>
 
       <h2 class="sr-only">Real estate digital marketing services</h2>

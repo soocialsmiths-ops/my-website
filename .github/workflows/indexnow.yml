@@ -1,0 +1,25 @@
+# After Vercel finishes a Production deploy, tell IndexNow (Bing and others) which pages changed.
+name: IndexNow
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 0
+      - name: Submit changed pages
+        env:
+          SHA: ${{ github.event.deployment.sha }}
+          DEPLOY_ID: ${{ github.event.deployment.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/indexnow.py

@@ -131,13 +131,13 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 .footage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: 40px; }
 .footage-head p { max-width: 42ch; color: var(--smoke); font-size: 16px; }
 .strip {
-  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(190px, 19vw, 248px); gap: 20px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(190px, 19vw, 273px); gap: 20px;
   overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 20px;
   margin: 0 calc(-1 * var(--gutter)); scrollbar-width: thin; scrollbar-color: #333 transparent;
 }
 .strip li { list-style: none; scroll-snap-align: start; }
 .strip a { text-decoration: none; display: block; }
-.strip img { width: 100%; aspect-ratio: 370 / 675; object-fit: cover; border-radius: 16px; background: #111; border: 1px solid var(--line); transition: transform .3s ease-out; }
+.strip img { width: 100%; height: auto; aspect-ratio: 273 / 400; object-fit: cover; border-radius: 16px; background: #111; border: 1px solid var(--line); transition: transform .3s ease-out; }
 .strip a:hover img { transform: translateY(-4px); }
 .strip .cap { display: block; margin-top: 14px; font-weight: 500; font-size: 15px; line-height: 1.4; }
 .strip .src { display: block; font-size: 13px; color: var(--smoke); margin-top: 2px; }
@@ -318,7 +318,7 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 .reels-sec { padding: 0 0 var(--section); }
 .reels-sec .footage-head { margin-bottom: 40px; }
 .reel-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-.reel-grid img { width: 100%; aspect-ratio: 269 / 365; object-fit: cover; border-radius: 12px; background: #111; border: 1px solid var(--line); transition: transform .2s ease-out; }
+.reel-grid img { width: 100%; height: auto; aspect-ratio: 269 / 365; object-fit: cover; border-radius: 12px; background: #111; border: 1px solid var(--line); transition: transform .2s ease-out; }
 .reel-grid a:hover img { transform: translateY(-3px); }
 .reel-more { margin-top: 14px; }
 .reel-more > .reel-grid { margin-top: 14px; }
@@ -464,8 +464,8 @@ footer.fc { padding: 44px 0 30px; background: var(--black); }
 .wall-head p { max-width: 44ch; color: var(--smoke); font-size: 16px; }
 .wall { list-style: none; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 14px; }
 .wall a { position: relative; display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: #111; text-decoration: none; }
-.wall img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
-.wall.portrait img { aspect-ratio: 3 / 4; }
+/* reel tiles: 2:3, the proportion Realatte uses (273 x 400) */
+.wall img { width: 100%; height: auto; aspect-ratio: 273 / 400; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
 .wall a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,0) 46%); }
 .wall .play { position: absolute; top: 12px; right: 12px; z-index: 1; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .wall .play::before { content: ''; position: absolute; left: 13px; top: 10px; border-left: 11px solid var(--bone); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }

@@ -94,17 +94,18 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 /* ================= HERO: black, purple glow ================= */
 .hero {
   position: relative; color: var(--bone); overflow: hidden;
-  padding: clamp(132px, 16vh, 168px) 0 clamp(72px, 8vw, 104px);
+  padding: clamp(104px, 13vh, 144px) 0 clamp(56px, 7vw, 96px);
   background:
     radial-gradient(ellipse 70% 60% at 85% 0%, var(--glow) 0%, transparent 70%),
     radial-gradient(ellipse 50% 50% at 0% 100%, rgba(77, 33, 168, .18) 0%, transparent 70%),
     var(--black);
 }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
-.hero .coord { margin-bottom: 26px; }
-.hero h1 { font-size: clamp(52px, 6.4vw, 100px); line-height: .92; max-width: 12ch; }
-.hero .sub { margin: 26px 0 34px; max-width: 48ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--smoke); }
-.hero .where { margin-top: 26px; font-size: 15px; color: var(--smoke); }
+.hero .coord { margin-bottom: 20px; }
+/* sized so the headline, intro and buttons fit in the first screen on a laptop */
+.hero h1 { font-size: clamp(44px, min(5vw, 9vh), 80px); line-height: .94; max-width: 16ch; }
+.hero .sub { margin: 20px 0 28px; max-width: 50ch; font-size: clamp(16px, 1.25vw, 18px); color: var(--smoke); }
+.hero .where { margin-top: 20px; font-size: 15px; color: var(--smoke); }
 
 .map { position: relative; justify-self: center; width: 100%; max-width: var(--map-w, 560px); margin: 0; }
 .map img { width: 100%; height: auto; image-rendering: pixelated; }
@@ -282,7 +283,7 @@ header.site.scrolled { background: rgba(8, 8, 8, .72); -webkit-backdrop-filter: 
 .visit-sec .lede { margin-top: 20px; color: var(--smoke); font-size: 17px; max-width: 46ch; }
 
 /* ================= GUIDE ================= */
-.byline { margin-top: 24px; font-size: 15px; color: var(--smoke); }
+.byline { margin-top: 18px; font-size: 14px; color: var(--smoke); }
 .toc { padding: 28px 30px 30px; align-self: center; }
 .toc-h { margin-bottom: 18px; }
 .toc ol { list-style: none; counter-reset: toc; display: grid; gap: 0; }
@@ -448,14 +449,14 @@ footer.fc { padding: 44px 0 30px; background: var(--black); }
    Used by service, case study and tool pages. Frames come from the homepage film (Pics/scenes). */
 
 /* full-screen hero over a film still */
-.hero.cine { min-height: min(92vh, 980px); display: flex; align-items: flex-end; padding: 160px 0 clamp(64px, 8vw, 104px); background: var(--black); }
+.hero.cine { min-height: min(92vh, 980px); display: flex; align-items: flex-end; padding: 120px 0 clamp(48px, 7vh, 96px); background: var(--black); }
 .cine-media { position: absolute; inset: 0; margin: 0; }
 .cine-media img { width: 100%; height: 100%; object-fit: cover; }
 .cine-media::after { content: ''; position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.15) 100%),
   linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 45%); }
 .hero.cine .wrap { position: relative; z-index: 1; width: 100%; }
-.hero.cine h1 { font-size: clamp(56px, 7.6vw, 124px); max-width: 11ch; }
+.hero.cine h1 { font-size: clamp(48px, min(6.4vw, 12vh), 112px); max-width: 12ch; }
 .hero.cine .sub { color: rgba(240,240,238,.8); }
 
 /* the work: a wall of reels */

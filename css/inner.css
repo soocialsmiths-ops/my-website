@@ -399,3 +399,32 @@ footer.site { padding: 44px 0; background: #0a0a0a; border-top: 1px solid var(--
 .featured-strip .fs-more { margin-left: auto; font-size: 14px; color: var(--on-dark-soft); }
 .featured-strip a:hover .fs-more { color: var(--lime); }
 @media (max-width: 640px) { .featured-strip .fs-more { margin-left: 0; } }
+
+/* ================= SECTION RHYTHM =================
+   A section only drops its top padding when the one above it shares its background,
+   so the gap between them is a single section's padding, never zero and never doubled. */
+.paper + .guide-reels, .market + .guide-reels { padding-top: clamp(72px, 9vw, 120px); }
+.credits.related { padding-top: clamp(72px, 9vw, 120px); }
+.market + .paper > .shotlist:first-child { padding-top: 0; }
+.footage + .why, .why + .footage { padding-top: 0; }
+
+/* ================= COMPACT FOOTER =================
+   One row of main links and contacts, then a two-line index of services and cities. */
+footer.fc { padding: 40px 0 28px; }
+.fc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 40px; }
+.fc-top .f-logo { height: 44px; }
+.fc-main { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-right: auto; }
+.fc-main a { color: var(--on-dark); font-size: 15px; font-weight: 500; text-decoration: none; }
+.fc-reach { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.fc-reach a { color: var(--on-dark-soft); font-size: 14px; text-decoration: none; }
+.fc-index { display: grid; gap: 10px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule-dark); }
+.fc-index p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; line-height: 1.5; }
+.fc-label { min-width: 72px; color: var(--lime); font-weight: 700; }
+.fc-index a { color: #a8a8a8; text-decoration: none; }
+.fc a { transition: color .2s; }
+.fc a:hover { color: var(--lime); }
+.fc-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 24px; font-size: 12px; color: #8a8a8a; }
+@media (max-width: 640px) {
+  .fc-top { align-items: flex-start; flex-direction: column; }
+  .fc-label { width: 100%; }
+}

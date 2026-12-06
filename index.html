@@ -2137,6 +2137,17 @@
     .fc a { transition: color .2s; }
     .fc a:hover { color: var(--lime); }
     .fc-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 24px; font-size: 12px; color: #8a8a8a; }
+    /* Light footer type, as on the earlier footer: small tracked caps in grey */
+    .fc-main a, .fc-reach a, .fc-index a { font-size: 10px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: #8a8a8a; }
+    .fc-main a { color: #b4b4b4; }
+    .fc-reach a[href^="mailto"] { font-size: 12px; letter-spacing: .3px; text-transform: none; }
+    .fc-label { min-width: 90px; font-size: 9px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; }
+    .fc-index { gap: 4px; }
+    .fc-index p { gap: 0 22px; }
+    .fc-base { font-size: 11px; }
+    .fc-index p { position: relative; padding-left: 112px; }
+    .fc-label { position: absolute; left: 0; top: 6px; }
+    @media (max-width: 640px) { .fc-index p { padding-left: 0; } .fc-label { position: static; } }
     @media (max-width: 640px) {
       .fc-top { align-items: flex-start; flex-direction: column; }
       .fc-label { width: 100%; }

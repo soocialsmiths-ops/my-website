@@ -591,7 +591,7 @@ body.menu-open { overflow: hidden; }
 }
 
 /* footer links get a comfortable tap target */
-.fc-main a, .fc-reach a, .fc-index a { padding: 6px 0; }
+.fc-main a, .fc-reach a, .fc-index a { display: inline-flex; align-items: center; min-height: 24px; }
 
 /* Light footer type, as on the earlier footer: small tracked caps in grey */
 .fc-main a, .fc-reach a, .fc-index a { font-size: 10px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; color: #8a8a8a; }
@@ -616,3 +616,4 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 1000px) { .hero .map { max-width: 440px; } }
 /* the numbers band already has its own top rule, so the wall above it needs less room */
 .wall-sec:has(+ .stats) { padding-bottom: clamp(48px, 6vw, 80px); }
+.hero .where.proof { margin: 20px 0 26px; }

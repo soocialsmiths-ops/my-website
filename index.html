@@ -2471,6 +2471,18 @@
       position: relative;
     }
 
+    .ss-anchor {
+      position: absolute;
+      top: calc((100% - 100vh) * .2);
+      left: 0;
+    }
+
+    /* keep section labels clear of the fixed header when a menu link lands on them */
+    #work,
+    #testimonials {
+      scroll-margin-top: 40px;
+    }
+
     .ss-scroll-sticky {
       position: sticky;
       top: 0;
@@ -3047,7 +3059,9 @@
 
   <main id="main">
   <!-- SCROLL STOP ANIMATION -->
-  <section class="ss-scroll-animation" id="services">
+  <section class="ss-scroll-animation">
+    <!-- "Services" menu links land here: the first service callout (data-show 0.16 to 0.28) -->
+    <span id="services" class="ss-anchor" aria-hidden="true"></span>
     <div class="ss-scroll-sticky">
       <canvas id="ss-frameCanvas"></canvas>
 

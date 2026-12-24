@@ -171,6 +171,18 @@
   src: url(/fonts/silkscreen-400-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+.film-sec { background: #000; padding: var(--section) 0; }
+.film-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(28px, 6vw, 96px); align-items: end; margin-bottom: clamp(24px, 3vw, 40px); }
+.film-head p { color: var(--smoke); font-size: 18px; max-width: 48ch; }
+.film { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #12041f; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-play { position: absolute; inset: 0; width: 100%; border: 0; padding: clamp(14px, 2.4vw, 32px); display: flex; align-items: flex-end; background: linear-gradient(to top, rgba(0,0,0,.6), transparent 45%); cursor: pointer; }
+.film-play span { display: inline-flex; align-items: center; gap: 12px; background: var(--lime); color: #000; font: 700 16px/1 var(--text); padding: 15px 24px; border-radius: 100px; transition: transform .2s; }
+.film-play:hover span { transform: scale(1.04); }
+.film-play:focus-visible { outline-offset: -6px; }
+.film-play[hidden] { display: none; }
+@media (max-width: 700px) { .film-head { grid-template-columns: 1fr; } .film-play span { font-size: 14px; padding: 12px 18px; } }
+@media (prefers-reduced-motion: reduce) { .film-play span { transition: none; } }
 </style>
 
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
@@ -256,6 +268,18 @@
       "knowsAbout": ["Content marketing", "Brand management", "Digital strategy", "Creator partnerships"]
     },
     {
+      "@type": "VideoObject",
+      "@id": "https://socialsmiths.in/about/#brand-film",
+      "name": "Social Smiths brand film: why we're called Smiths",
+      "description": "A 71-second animated brand film about how Social Smiths, a real estate marketing agency in Mumbai, forges film, social, creator and performance campaigns for property projects.",
+      "thumbnailUrl": "https://socialsmiths.in/Pics/brand-film-poster.webp",
+      "contentUrl": "https://socialsmiths.in/Videos/brand-film-1080.mp4",
+      "uploadDate": "2026-12-24T00:00:00+05:30",
+      "duration": "PT1M11S",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://socialsmiths.in/#org" }
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://socialsmiths.in/" },
@@ -317,6 +341,23 @@
           <div class="pin studio flip" style="left:60.86%;top:50.92%"><i></i><span>Mumbai: our studio</span></div><div class="pin" style="left:63.38%;top:53.1%"><i></i><span>Pune &amp; Lonavala</span></div><div class="pin" style="left:63.79%;top:66.86%"><i></i><span>Goa</span></div><div class="pin" style="left:70.25%;top:34.87%"><i></i><span>Indore</span></div><div class="pin flip" style="left:59.78%;top:33.54%"><i></i><span>Ahmedabad</span></div><div class="pin flip" style="left:74.36%;top:9.07%"><i></i><span>Delhi NCR</span></div><div class="pin flip" style="left:86.46%;top:16.59%"><i></i><span>Lucknow</span></div><div class="pin flip" style="left:88.63%;top:41.37%"><i></i><span>Raipur</span></div><div class="pin" style="left:78.63%;top:58.45%"><i></i><span>Hyderabad</span></div><div class="pin" style="left:73.76%;top:86.64%"><i></i><span>Coimbatore</span></div><div class="pin" style="left:4.68%;top:23.89%"><i></i><span>Dubai</span></div>
           <figcaption>Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</figcaption>
         </figure>
+    </div>
+  </section>
+
+  <!-- ============ BRAND FILM ============ -->
+  <section class="film-sec" aria-labelledby="film-h">
+    <div class="wrap">
+      <div class="film-head">
+        <h2 id="film-h">Why we&#8217;re called Smiths</h2>
+        <p>Before there were brands, there were smiths. Our brand film, in 71 seconds.</p>
+      </div>
+      <div class="film">
+        <video id="brand-film" preload="none" playsinline poster="/Pics/brand-film-poster.webp" width="1920" height="1080" aria-label="Social Smiths brand film" controls>
+          <source src="/Videos/brand-film-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="/Videos/brand-film-1080.mp4" type="video/mp4">
+        </video>
+        <button class="film-play" type="button" hidden><span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z"/></svg>Play the film</span></button>
+      </div>
     </div>
   </section>
 
@@ -483,6 +524,10 @@
     navToggle.setAttribute('aria-expanded', open); mnav.hidden = !open; document.body.classList.toggle('menu-open', open);
   });
   mnav.addEventListener('click', e => { if (e.target.tagName === 'A') { navToggle.setAttribute('aria-expanded', 'false'); mnav.hidden = true; document.body.classList.remove('menu-open'); } });
+  // brand film: our own play button until it starts, then the browser's controls
+  const film = document.getElementById('brand-film'), filmPlay = document.querySelector('.film-play');
+  film.controls = false; filmPlay.hidden = false;
+  filmPlay.addEventListener('click', () => { filmPlay.hidden = true; film.controls = true; film.focus(); film.play().catch(() => {}); });
 </script>
 
 </body>

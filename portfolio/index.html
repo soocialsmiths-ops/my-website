@@ -198,7 +198,7 @@ a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);pointer-events:none;transition:background .3s}
 .nav a{pointer-events:auto}
 .nav.scrolled{background:rgba(13,11,22,.94)}
-.nav .brand img{height:50px;width:auto;transition:filter .3s}
+.nav .brand img{height:50px;width:auto}
 .nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);font-size:15px;font-weight:600;transition:color .3s}
 .nav-links a{text-decoration:none;padding:10px 0;white-space:nowrap}
 .nav-links .btn,.btn,.btnf{display:inline-block;background:var(--lime);color:var(--ink);border-radius:26px;padding:11px 20px;font-weight:600;text-decoration:none}
@@ -227,7 +227,7 @@ b{font-weight:600}
 .dull{color:#8a869a;font-family:Arial,sans-serif}
 .q{font-weight:300;color:var(--soft)}
 .go{color:var(--lime);font-weight:600;text-align:right}
-.glow{text-shadow:0 0 34px rgba(13,11,22,.9),0 0 90px rgba(13,11,22,.8)}
+.glow::before{content:"";position:absolute;z-index:-1;inset:-70% -12%;background:radial-gradient(closest-side,rgba(13,11,22,.8),rgba(13,11,22,.55) 45%,transparent)}
 .act .btnf{font-size:30px;padding:20px 40px;border-radius:44px}
 .beat.on a{pointer-events:auto}
 .pin{position:absolute;left:0;top:0;width:var(--w);margin-left:calc(var(--w)/-2);text-align:center;font-size:var(--s);line-height:1.2}
@@ -235,7 +235,7 @@ b{font-weight:600}
 .lab{margin-left:0;text-align:left;font-weight:800;letter-spacing:-.01em}
 .coin b{display:block;font-weight:800;font-size:var(--s);letter-spacing:-.02em}
 #veil{position:absolute;inset:0 0 auto;height:92px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);opacity:.86;pointer-events:none}
-#bar{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:0 0;mix-blend-mode:difference}
+#bar{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:0 0}
 
 /* phones and upright tablets: words on top, set below */
 .tall #stage{width:100%;height:100%}
@@ -400,6 +400,6 @@ footer a{text-decoration:none}
 </footer>
 <script>const LINKS={"3-1": "https://www.instagram.com/reel/DZzym1pAH7h/", "3-2": "https://instagram.com/reel/DSb2auoiNDg/", "3-3": "https://www.instagram.com/reel/DbneDApMNun/", "4-1": "https://drive.google.com/file/d/1VHsjaV6FCoU2P2i6CcE0Va27zunmidev/view", "4-2": "https://instagram.com/reel/Da2h8mVoSXa/", "4-3": "https://www.instagram.com/reel/Dakg1g-O601/", "4-4": "https://www.instagram.com/reel/DQ6mUdWj5YV/", "5-1": "https://instagram.com/reel/DXy4YKsMJwL/", "5-2": "https://instagram.com/reel/DO_AKCLkv37/", "5-3": "https://www.instagram.com/reel/DZcahvVIc1L/", "6-1": "https://www.instagram.com/reel/DIyeVhTt57d/", "6-2": "https://drive.google.com/file/d/1ukO4wBPr1hjcWljnBxdBsDUjGnjoGp8p/view", "6-3": "https://www.instagram.com/reel/DZebGPqMv3L/", "7-1": "https://drive.google.com/file/d/1QbplAi02vSpWxs-S_v2Dch5pUoR3SFK8/view", "7-2": "https://instagram.com/reel/DO_AKCLkv37/", "7-3": "https://www.instagram.com/reel/DZcahvVIc1L/", "8-1": "https://drive.google.com/file/d/127QV1uAtjVnjK1K4ASA2ZVLOv7X4KO46/view", "8-2": "https://drive.google.com/file/d/1eVyU40hc7pTOxT2Ocw9nxOcI9YoQfmg8/view", "8-3": "https://www.instagram.com/reel/DUqAXFXjBzy/", "9-1": "https://www.instagram.com/reel/DbIj7rXul6c/", "9-2": "https://www.instagram.com/reel/DWbZupmjFqu/", "9-3": "https://www.youtube.com/@rk.ravikewalramani/courses", "10-1": "https://www.instagram.com/reel/DbTCdAfsk4v/", "10-2": "https://www.instagram.com/reel/DbalhZdA-l1/", "10-3": "https://www.instagram.com/reel/DPvSbpSiDrI/", "10-4": "https://www.instagram.com/reel/DP6KjraiJvt/", "11-1": "https://www.instagram.com/resrv.estates/", "11-2": "https://youtube.com/@rk.ravikewalramani/podcasts", "11-3": "https://youtu.be/fefGJqoqMZg", "12-1": "https://instagram.com/reel/Db8KzhnM20U/", "12-2": "https://instagram.com/reel/DcAxOLJB7hg/", "12-3": "https://instagram.com/reel/DciusnPoDPF/", "12-4": "https://instagram.com/reel/DcvlpIUpI_S/"},TITLES={};document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){var n=document.getElementById('nav'),f=document.getElementById('film');function s(){n.classList.toggle('scrolled',f.getBoundingClientRect().bottom<60)}s();addEventListener('scroll',s,{passive:true})})();</script>
-<script src="/portfolio/film/film.js?v=20261228" defer></script>
+<script src="/portfolio/film/film.js?v=20261228e" defer></script>
 </body>
 </html>
